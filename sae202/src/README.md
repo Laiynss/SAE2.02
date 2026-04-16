@@ -3,9 +3,9 @@
 **Graphes de dépendances**
 
 ## Équipe
-* **Membre 1 :** Younesse Talib
-* **Membre 2 :** Rolf Coladilla
-* **Membre 3 :** Maxim Kawka
+ Younesse Talib
+ Rolf Coladilla
+ Maxim Kawka
 
 ## Synthèse du Sprint 1
 L'objectif de ce projet est de représenter sous forme de graphes des diagrammes d'architecture (graphes de dépendances). Pour ce premier sprint, nous avons implémenté deux structures de données distinctes capables de modéliser des graphes orientés, dont les sommets sont des entités textuelles (classes, paquetages) et dont les arêtes peuvent posséder des étiquettes (par exemple "create").
