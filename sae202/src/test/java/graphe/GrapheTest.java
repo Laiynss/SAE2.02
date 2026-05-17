@@ -199,8 +199,8 @@ public abstract class GrapheTest {
         g.ajouterArete("chenille.Chenille", "chenille.Anneau");
         g.ajouterArete("chenille.Chenille", "chenille.Tete");
 
-        assertEquals(3, g.nbSommets());
-        // Note : AppliChenille est dans le paquetage appli, les 3 autres dans chenille
+        // 4 sommets : AppliChenille (paquetage appli) + Chenille, Anneau, Tete (paquetage chenille)
+        assertEquals(4, g.nbSommets());
         assertEquals(3, g.nbAretes());
         assertTrue(g.contientArete("appli.AppliChenille", "chenille.Chenille"));
         assertEquals("create",

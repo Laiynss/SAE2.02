@@ -96,9 +96,9 @@ public class GrapheListeAdj implements Graphe {
         for (Map.Entry<String, Map<String, String>> entry : adjacence.entrySet()) {
             String src = entry.getKey();
             for (Map.Entry<String, String> arete : entry.getValue().entrySet()) {
-                String dst = entry.getKey();
+                String dst = arete.getKey();
                 String label = arete.getValue();
-                sb.append("  ").append(src).append(" -> ").append(arete.getKey());
+                sb.append("  ").append(src).append(" -> ").append(dst);
                 if (label != null) sb.append(" [").append(label).append("]");
                 sb.append("\n");
             }

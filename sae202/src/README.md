@@ -3,23 +3,37 @@
 **Graphes de dépendances**
 
 ## Équipe
- ** Younesse Talib
- ** Rolf Coladilla
- ** Maxim Kawka
+- Younesse Talib
+- Rolf Coladilla
+- Maxim Kawka
 
-## Synthèse du Sprint 1
-L'objectif de ce projet est de représenter sous forme de graphes des diagrammes d'architecture (graphes de dépendances). Pour ce premier sprint, nous avons implémenté deux structures de données distinctes capables de modéliser des graphes orientés, dont les sommets sont des entités textuelles (classes, paquetages) et dont les arêtes peuvent posséder des étiquettes (par exemple "create").
+## État des sprints
 
-### 1. Implémentations des Graphes
-Une interface commune `Graphe` définit le comportement attendu. Nous avons réalisé deux implémentations:
+### Sprint 1 — OK
+Deux implémentations de l'interface `Graphe` :
+- **`GrapheListeAdj`** : liste d'adjacence (`Map<String, Map<String, String>>`)
+- **`GrapheMatrice`** : matrice d'adjacence dynamique (`List<List<String>>`)
 
-* **`GrapheListeAdj` (Liste d'adjacence) :** Construite autour d'une structure de type dictionnaire (`Map<String, Map<String, String>>`). Cette approche permet un accès rapide aux voisins d'un sommet et optimise l'espace mémoire pour les graphes peu denses.
-* **`GrapheMatrice` (Matrice d'adjacence) :** Construite avec une liste d'indices dynamique (`List<String>`) associée à un tableau à deux dimensions (`List<List<String>>`). Cette structure est particulièrement efficace pour vérifier instantanément (O(1)) l'existence d'une relation entre deux sommets précis.
+Données privées, tests JUnit 5 mutualisés dans la classe abstraite `GrapheTest` et exécutés sur les deux implémentations via `GrapheListeAdjTest` et `GrapheMatriceTest`. **46/46 tests passent.**
 
-### 2. Validation et Tests (JUnit 5)
-Pour garantir la fiabilité de notre code, nous avons rédigé une suite de tests unitaires avec JUnit 5.
-Afin d'éviter la duplication de code, une classe de tests abstraite `GrapheTest` centralise tous les cas d'usage (tests des méthodes de base, gestion des exceptions, et validation du scénario complet du diagramme de dépendance "Chenille"). Les classes `GrapheListeAdjTest` et `GrapheMatriceTest` héritent de cette structure pour valider automatiquement les deux implémentations.
+### Sprint final — OK
+- **Exercice A** : classe `graphe.impl.Graphe` qui implémente `IGraphe` (HashMaps pour entités, relations sortantes et entrantes ; vues non modifiables retournées). **Les 15 tests de `AbstractIGrapheTest` passent.**
+- **Exercice B** : `AlgorithmesGraphe.dependantsDirects` et `dependantsElargis` codés en utilisant **uniquement l'interface `IGraphe`** (jamais la classe `Graphe` directement). La remontée par `CONTIENT` s'arrête au premier paquetage englobant inclus. **Les 13 tests de `AbstractAlgorithmesGrapheTest` passent.**
+- Tous les tests d'import/export PlantUML passent également (10 tests).
 
-## Compilation et Tests
-Ce projet est géré avec Maven. Pour exécuter l'ensemble des tests unitaires, lancez la commande suivante à la racine du projet :
-`mvn clean test`
+**Total Sprint final : 38/38 tests.**
+
+## Compilation et tests
+
+### Sprint 1 (Maven)
+À la racine de `sae202/` :
+```
+mvn clean test
+```
+
+### Sprint final (sans Maven, avec le JAR JUnit console standalone fourni dans `lib/`)
+À la racine de `sae2026Sujet/` :
+```
+javac -d out -cp lib/junit-platform-console-standalone-1.10.2.jar $(find src -name "*.java")
+java -jar lib/junit-platform-console-standalone-1.10.2.jar --class-path out --scan-class-path
+```
