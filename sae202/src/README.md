@@ -22,18 +22,3 @@ Données privées, tests JUnit 5 mutualisés dans la classe abstraite `GrapheTes
 - Tous les tests d'import/export PlantUML passent également (10 tests).
 
 **Total Sprint final : 38/38 tests.**
-
-## Compilation et tests
-
-### Sprint 1 (Maven)
-À la racine de `sae202/` :
-```
-mvn clean test
-```
-
-### Sprint final (sans Maven, avec le JAR JUnit console standalone fourni dans `lib/`)
-À la racine de `sae2026Sujet/` :
-```
-javac -d out -cp lib/junit-platform-console-standalone-1.10.2.jar $(find src -name "*.java")
-java -jar lib/junit-platform-console-standalone-1.10.2.jar --class-path out --scan-class-path
-```
