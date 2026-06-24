@@ -72,3 +72,4 @@ public interface Graphe {
     /** Nombre d'arêtes. */
     int nbAretes();
 }
+
