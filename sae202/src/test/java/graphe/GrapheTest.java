@@ -209,4 +209,3 @@ public abstract class GrapheTest {
                 "Le graphe est orienté");
     }
 }
-
