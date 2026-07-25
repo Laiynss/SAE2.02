@@ -206,4 +206,3 @@ public abstract class AbstractAlgorithmesGrapheTest {
                 "On ne remonte pas au-dessus d'un paquetage : chenille.ihm ne rend pas chenille dépendant.");
     }
 }
-
