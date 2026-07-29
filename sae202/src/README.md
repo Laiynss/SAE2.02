@@ -22,3 +22,4 @@ Données privées, tests JUnit 5 mutualisés dans la classe abstraite `GrapheTes
 - Tous les tests d'import/export PlantUML passent également (10 tests).
 
 **Total Sprint final : 38/38 tests.**
+
