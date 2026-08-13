@@ -11,4 +11,3 @@
 - Tests d'import/export PlantUML : OK.
 
 **38/38 tests passent** (15 IGraphe + 13 algorithmes + 10 PlantUML).
-
