@@ -11,4 +11,3 @@ public class GrapheMatriceTest extends GrapheTest {
         return new GrapheMatrice();
     }
 }
-
