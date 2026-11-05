@@ -11,3 +11,4 @@ public class GrapheListeAdjTest extends GrapheTest {
         return new GrapheListeAdj();
     }
 }
+
